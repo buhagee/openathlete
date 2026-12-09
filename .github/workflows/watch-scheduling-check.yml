@@ -6,7 +6,8 @@ permissions:
   contents: read
 jobs:
   ios:
-    if: github.event.head_commit.message != 'ci: check portable Swift package and web lint'
+    if: >-
+      github.event.head_commit.message != 'ci: check portable Swift package and web lint'
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -18,7 +19,8 @@ jobs:
       - run: bundle exec fastlane ios check
         working-directory: apps/web
   web:
-    if: github.event.head_commit.message != 'ci: check portable Swift package and web lint'
+    if: >-
+      github.event.head_commit.message != 'ci: check portable Swift package and web lint'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
