@@ -4039,5 +4039,10 @@
   "workout_zwo_free_ride": "Blöcke ohne Leistungsvorgabe werden zu freiem Fahren ohne automatische Widerstandssteuerung.",
   "workout_zwo_ftp_missing": "Trage deinen Rad-FTP unter Messwerte ein, um Wattvorgaben zu exportieren.",
   "workout_zwo_limit": "Der Export ist auf 250 aufgelöste Blöcke und sechs Stunden begrenzt.",
-  "workout_zwo_unsupported": "Dieses Training enthält nicht unterstützte Ziele oder Dauern. Verwende zeitbasierte Radblöcke mit Leistung, Trittfrequenz oder RPE."
+  "workout_zwo_unsupported": "Dieses Training enthält nicht unterstützte Ziele oder Dauern. Verwende zeitbasierte Radblöcke mit Leistung, Trittfrequenz oder RPE.",
+  "watch_schedule_name": "Trainings auf der Apple Watch",
+  "watch_schedule_help": "Öffne die iPhone-App, um geplante Läufe und Radeinheiten an deine Watch zu senden. Änderungen deines Coaches werden übernommen, wenn du die App wieder öffnest oder auf „Jetzt synchronisieren“ tippst.",
+  "watch_schedule_result": "Auf diesem iPhone geplant: {scheduled}. Ausstehend: {pending}.",
+  "watch_schedule_skipped": "Trainings mit nicht unterstützten Zielen oder Schritten übersprungen: {names}.",
+  "watch_schedule_failed": "Die Trainings konnten nicht synchronisiert werden. Prüfe deine Verbindung und die Berechtigung zur Trainingsplanung und versuche es erneut."
 }

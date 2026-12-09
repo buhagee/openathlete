@@ -4039,5 +4039,10 @@
   "workout_zwo_free_ride": "Blokken zonder vermogensdoel worden vrij fietsen, zonder automatische weerstandsregeling.",
   "workout_zwo_ftp_missing": "Voeg je fiets-FTP toe bij Meetwaarden om doelen in watt te exporteren.",
   "workout_zwo_limit": "De export is beperkt tot 250 uitgewerkte blokken en zes uur.",
-  "workout_zwo_unsupported": "Deze training bevat niet-ondersteunde doelen of tijden. Gebruik fietsblokken op tijd met vermogen, cadans of RPE."
+  "workout_zwo_unsupported": "Deze training bevat niet-ondersteunde doelen of tijden. Gebruik fietsblokken op tijd met vermogen, cadans of RPE.",
+  "watch_schedule_name": "Work-outs op de Apple Watch",
+  "watch_schedule_help": "Open de iPhone-app om geplande hardloop- en fietstrainingen naar je Watch te sturen. Wijzigingen van je coach komen door zodra je de app opnieuw opent of op Nu synchroniseren tikt.",
+  "watch_schedule_result": "Ingepland op deze iPhone: {scheduled}. In afwachting: {pending}.",
+  "watch_schedule_skipped": "Trainingen met niet-ondersteunde doelen of stappen overgeslagen: {names}.",
+  "watch_schedule_failed": "Synchroniseren is mislukt. Controleer je verbinding en de toestemming om trainingen op de Watch te plannen en probeer het opnieuw."
 }

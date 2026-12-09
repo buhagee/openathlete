@@ -31,5 +31,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 class MainViewController: CAPBridgeViewController {
   override open func capacitorDidLoad() {
     bridge?.registerPluginInstance(AppleHealthPlugin())
+    bridge?.registerPluginInstance(WatchSchedulePlugin())
   }
 }

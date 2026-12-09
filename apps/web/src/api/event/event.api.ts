@@ -72,6 +72,16 @@ export class EventAPI {
     return data.map((event) => mapEvent(event));
   }
 
+  /** A partial calendar cannot establish that a scheduled workout was cancelled. */
+  static async getOwnScheduleEvents(start: Date, end: Date): Promise<Event[]> {
+    const res = await client.get<Event[]>(routes.event.getMyEvents, {
+      params: { startDate: start.toISOString(), endDate: end.toISOString() },
+    });
+    if (res.status !== 200 || res.headers['content-range'] || !Array.isArray(res.data))
+      throw new Error('Incomplete own calendar');
+    return res.data.map(mapEvent);
+  }
+
   static async getSeasonEvents(
     startDate: Date,
     endDate: Date,

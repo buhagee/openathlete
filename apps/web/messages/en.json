@@ -4039,5 +4039,10 @@
   "workout_zwo_free_ride": "Blocks without power targets become free ride, without automatic resistance control.",
   "workout_zwo_ftp_missing": "Add your cycling FTP in Metrics to export targets expressed in watts.",
   "workout_zwo_limit": "Export is limited to 250 expanded blocks and six hours.",
-  "workout_zwo_unsupported": "This workout contains unsupported targets or durations. Use timed cycling blocks with power, cadence or RPE targets."
+  "workout_zwo_unsupported": "This workout contains unsupported targets or durations. Use timed cycling blocks with power, cadence or RPE targets.",
+  "watch_schedule_name": "Apple Watch workouts",
+  "watch_schedule_help": "Open the iPhone app to send planned runs and rides to your Watch. Changes from your coach arrive the next time you open the app or tap Sync now.",
+  "watch_schedule_result": "Scheduled on this iPhone: {scheduled}. Pending: {pending}.",
+  "watch_schedule_skipped": "Skipped workouts with unsupported goals or steps: {names}.",
+  "watch_schedule_failed": "Couldn’t sync workouts. Check your connection and Watch scheduling permission, then try again."
 }

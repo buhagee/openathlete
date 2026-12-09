@@ -55,5 +55,7 @@ jobs:
       - uses: ./.github/actions/setup-mobile
         with:
           platform: ios
+      - name: Test workout mapping and reconciliation
+        run: swift test --package-path apps/web/ios/WatchScheduleCore
       - run: bundle exec fastlane ios check
         working-directory: apps/web

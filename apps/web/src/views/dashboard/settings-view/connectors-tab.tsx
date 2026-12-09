@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/collapsible';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { WatchScheduleSection } from '@/components/watch-schedule/watch-schedule-section';
 import { useUserRoles } from '@/contexts/auth';
 import { m } from '@/paraglide/messages';
 import { getPath } from '@/routes/paths';
@@ -251,6 +252,7 @@ export function ConnectorsTab() {
       {isIOS() && instance?.appleHealth && roles?.includes('ATHLETE') && (
         <AppleHealthSection />
       )}
+      {isIOS() && roles?.includes('ATHLETE') && <WatchScheduleSection />}
       {isLoadingConnected ? (
         <SettingsRowsSkeleton count={SUPPORTED_PROVIDERS.length} />
       ) : providers.length === 0 ? (

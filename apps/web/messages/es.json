@@ -4039,5 +4039,10 @@
   "workout_zwo_free_ride": "Los bloques sin potencia se exportan como pedaleo libre, sin control automático de resistencia.",
   "workout_zwo_ftp_missing": "Añade tu FTP de ciclismo en Métricas para exportar objetivos expresados en vatios.",
   "workout_zwo_limit": "La exportación admite hasta 250 bloques expandidos y seis horas.",
-  "workout_zwo_unsupported": "Este entrenamiento contiene objetivos o duraciones no compatibles. Usa bloques de ciclismo por tiempo con potencia, cadencia o RPE."
+  "workout_zwo_unsupported": "Este entrenamiento contiene objetivos o duraciones no compatibles. Usa bloques de ciclismo por tiempo con potencia, cadencia o RPE.",
+  "watch_schedule_name": "Entrenamientos en el Apple Watch",
+  "watch_schedule_help": "Abre la app del iPhone para enviar las sesiones de carrera y ciclismo al reloj. Los cambios de tu entrenador llegarán cuando vuelvas a abrir la app o pulses Sincronizar ahora.",
+  "watch_schedule_result": "Programados en este iPhone: {scheduled}. Pendientes: {pending}.",
+  "watch_schedule_skipped": "Se han omitido entrenamientos con objetivos o pasos incompatibles: {names}.",
+  "watch_schedule_failed": "No se han podido sincronizar los entrenamientos. Comprueba la conexión y el permiso para programarlos en el reloj e inténtalo de nuevo."
 }

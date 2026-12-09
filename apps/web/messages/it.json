@@ -4039,5 +4039,10 @@
   "workout_zwo_free_ride": "I blocchi senza potenza diventano pedalata libera, senza controllo automatico della resistenza.",
   "workout_zwo_ftp_missing": "Aggiungi il tuo FTP di ciclismo nelle Metriche per esportare obiettivi in watt.",
   "workout_zwo_limit": "L’esportazione è limitata a 250 blocchi espansi e sei ore.",
-  "workout_zwo_unsupported": "Questo allenamento contiene obiettivi o durate non supportati. Usa blocchi ciclistici a tempo con potenza, cadenza o RPE."
+  "workout_zwo_unsupported": "Questo allenamento contiene obiettivi o durate non supportati. Usa blocchi ciclistici a tempo con potenza, cadenza o RPE.",
+  "watch_schedule_name": "Allenamenti su Apple Watch",
+  "watch_schedule_help": "Apri l’app sull’iPhone per inviare all’orologio le sessioni di corsa e ciclismo. Le modifiche del tuo allenatore arriveranno quando riaprirai l’app o toccherai Sincronizza ora.",
+  "watch_schedule_result": "Allenamenti programmati su questo iPhone: {scheduled}. In attesa: {pending}.",
+  "watch_schedule_skipped": "Allenamenti saltati per obiettivi o fasi non supportati: {names}.",
+  "watch_schedule_failed": "Impossibile sincronizzare gli allenamenti. Controlla la connessione e il permesso di programmare gli allenamenti sull’orologio, poi riprova."
 }
