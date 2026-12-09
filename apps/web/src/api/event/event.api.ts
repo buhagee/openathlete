@@ -77,7 +77,11 @@ export class EventAPI {
     const res = await client.get<Event[]>(routes.event.getMyEvents, {
       params: { startDate: start.toISOString(), endDate: end.toISOString() },
     });
-    if (res.status !== 200 || res.headers['content-range'] || !Array.isArray(res.data))
+    if (
+      res.status !== 200 ||
+      res.headers['content-range'] ||
+      !Array.isArray(res.data)
+    )
       throw new Error('Incomplete own calendar');
     return res.data.map(mapEvent);
   }

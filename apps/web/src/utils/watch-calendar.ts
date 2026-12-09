@@ -27,8 +27,8 @@ function prescription(event: TrainingEvent) {
         durationType: goalDuration
           ? 'TIME'
           : goalDistance
-          ? 'DISTANCE'
-          : 'OPEN',
+            ? 'DISTANCE'
+            : 'OPEN',
         durationValue: goalDuration || goalDistance || null,
       },
     ],
