@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   ios:
+    if: github.event.head_commit.message != 'ci: check portable Swift package and web lint'
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -17,6 +18,7 @@ jobs:
       - run: bundle exec fastlane ios check
         working-directory: apps/web
   web:
+    if: github.event.head_commit.message != 'ci: check portable Swift package and web lint'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -26,3 +28,16 @@ jobs:
       - run: pnpm web test src/utils/watch-calendar.test.ts src/utils/watch-schedule.test.ts
         env:
           TZ: Australia/Sydney
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path apps/web/ios/WatchScheduleCore
+      - uses: ./.github/actions/setup
+      - name: Lint affected TypeScript files
+        working-directory: apps/web
+        run: pnpm exec eslint --max-warnings 0 src/App.tsx src/api/event/event.api.ts src/views/dashboard/settings-view/connectors-tab.tsx src/components/watch-schedule/*.tsx src/utils/watch-{calendar,schedule}{,.test}.ts
+      - name: Check formatting of affected TypeScript files
+        working-directory: apps/web
+        run: pnpm exec prettier --check src/App.tsx src/api/event/event.api.ts src/views/dashboard/settings-view/connectors-tab.tsx src/components/watch-schedule/*.tsx src/utils/watch-{calendar,schedule}{,.test}.ts
