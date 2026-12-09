@@ -1,0 +1,28 @@
+name: Watch scheduling validation
+on:
+  push:
+    branches: [ci/watch-foreground-scheduling]
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path apps/web/ios/WatchScheduleCore
+      - uses: ./.github/actions/setup-mobile
+        with:
+          platform: ios
+      - run: bundle exec fastlane ios check
+        working-directory: apps/web
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm web tsc:check
+      - run: pnpm web test src/utils/watch-calendar.test.ts src/utils/watch-schedule.test.ts
+        env:
+          TZ: Australia/Sydney
