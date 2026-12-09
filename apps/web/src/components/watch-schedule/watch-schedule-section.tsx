@@ -44,12 +44,12 @@ export function WatchScheduleSection() {
               {state.error
                 ? m.watch_schedule_failed()
                 : state.busy
-                ? m.apple_health_syncing()
-                : report &&
-                  m.watch_schedule_result({
-                    scheduled: report.scheduled,
-                    pending: report.pending,
-                  })}
+                  ? m.apple_health_syncing()
+                  : report &&
+                    m.watch_schedule_result({
+                      scheduled: report.scheduled,
+                      pending: report.pending,
+                    })}
               {!state.error && !state.busy && !!report?.skipped.length && (
                 <>
                   {' '}
