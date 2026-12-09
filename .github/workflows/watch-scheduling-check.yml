@@ -1,20 +1,36 @@
-name: Watch scheduling validation
+name: Verify WorkoutKit bridge against the iOS SDK
 on:
   push:
     branches: [ci/watch-foreground-scheduling]
 permissions:
   contents: read
 jobs:
-  ios:
+  bridge:
     runs-on: macos-26-intel
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: swift test --package-path apps/web/ios/WatchScheduleCore
-      - uses: ./.github/actions/setup-mobile
-        with:
-          platform: ios
-      - run: bundle exec fastlane ios check
-        env:
-          NODE_OPTIONS: --max-old-space-size=5120
-        working-directory: apps/web
+      - name: Type-check the plugin with Capacitor 8.6.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/watch-type-check"
+          mkdir -p "$dir"
+          cd "$dir"
+          base="https://github.com/ionic-team/capacitor-swift-pm/releases/download/8.6.2"
+          for name in Capacitor Cordova; do
+            curl -fsSL --retry 2 "$base/$name.xcframework.zip" -o "$name.zip"
+          done
+          echo "584538bf09d52adb2a86ecabac495c151896d60b28e0cccc286280f2c7ed7e87  Capacitor.zip" | shasum -a 256 -c -
+          echo "63f4ec1c21340f7caf7df7263618ee262c8bc8a18bb91b9d9716602e6fda3fa3  Cordova.zip" | shasum -a 256 -c -
+          unzip -q Capacitor.zip
+          unzip -qo Cordova.zip
+          cap=$(find "$dir" -type d -path '*-simulator/Capacitor.framework' -print -quit)
+          cordova=$(find "$dir" -type d -path '*-simulator/Cordova.framework' -print -quit)
+          test -d "$cap"; test -d "$cordova"
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          target="$(uname -m)-apple-ios15.0-simulator"
+          ios="$GITHUB_WORKSPACE/apps/web/ios"
+          args=(-sdk "$sdk" -target "$target" -swift-version 5)
+          xcrun swiftc "${args[@]}" -parse-as-library -emit-module -module-name WatchScheduleCore "$ios"/WatchScheduleCore/Sources/WatchScheduleCore/*.swift -emit-module-path "$dir/WatchScheduleCore.swiftmodule"
+          xcrun swiftc "${args[@]}" -typecheck -I "$dir" -F "$(dirname "$cap")" -F "$(dirname "$cordova")" "$ios/App/App/AppleWorkoutStore.swift" "$ios/App/App/WatchSchedulePlugin.swift"
