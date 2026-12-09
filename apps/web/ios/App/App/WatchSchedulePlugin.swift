@@ -27,7 +27,7 @@ private enum ScheduleError: Error {
 public class WatchSchedulePlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "WatchSchedulePlugin"
     public let jsName = "WatchSchedule"
-    public let pluginMethods = [
+    public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "requestAuthorization", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setContext", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "apply", returnType: CAPPluginReturnPromise),
